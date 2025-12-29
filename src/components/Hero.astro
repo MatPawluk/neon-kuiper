@@ -1,49 +1,56 @@
 ---
-
+import { Image } from 'astro:assets';
+import heroBg from '../assets/hero-bg.jpeg';
 ---
 
-<section class="min-h-[110vh] flex flex-col justify-center relative overflow-hidden" id="hero">
-	<!-- Abstract Geometric Background Element -->
-	<div
-		class="absolute top-1/2 right-[-10%] md:right-[5%] w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] -translate-y-1/2 opacity-20 pointer-events-none z-0 mix-blend-multiply">
+<!-- 
+    Refactored Hero based on User's "Second Card" Logic.
+    - Cutout Bottom-Right for Stats.
+    - Liquid Connectors via Pseudo-elements.
+    - Original Content (Kinetic Type, Stats) restored.
+-->
+<section class="hero" id="hero">
+	<div class="hero-box">
+		<!-- Background Image -->
+		<Image src={heroBg} alt="Abstract Architecture" class="hero-img" loading="eager" width={1920} />
+
+		<!-- Gradient Overlay -->
 		<div
-			class="w-full h-full border border-gray-300 rounded-full animate-[spin_60s_linear_infinite] opacity-50 relative">
-			<!-- Inner rings for some geometric complexity -->
-			<div
-				class="absolute inset-[10%] border border-gray-300 rounded-full animate-[spin_40s_linear_infinite_reverse]">
-			</div>
-			<div class="absolute inset-[25%] border border-gray-400 rounded-full animate-[spin_20s_linear_infinite]">
-			</div>
-			<div
-				class="absolute inset-[40%] border border-gray-300 rounded-full animate-[spin_30s_linear_infinite_reverse]">
-			</div>
+			class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10 pointer-events-none">
 		</div>
-	</div>
+		<div
+			class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20 z-10 pointer-events-none">
+		</div>
 
-	<div class="container-custom relative z-10 pt-32">
-		<div class="flex flex-col gap-8 md:gap-12">
-			<!-- Kinetic Headline -->
-			<div class="relative">
-				<h1 class="text-heading-1 leading-[1.15] mix-blend-darken">
-					<div class="kinetic-line-left will-change-transform whitespace-nowrap py-2">Hipoteka bez</div>
-					<div
-						class="kinetic-line-right will-change-transform whitespace-nowrap text-[var(--color-text-secondary)] md:ml-[10vw] py-2">
-						chaosu decyzyjnego.
-					</div>
-				</h1>
-			</div>
+		<!-- Content -->
+		<div class="hero-content z-20">
+			<div class="flex flex-col gap-12">
+				<!-- Kinetic Headline -->
+				<div class="relative">
+					<h1 class="text-heading-1 leading-[1.15] mix-blend-overlay opacity-90">
+						<span class="sr-only">Hipoteka bez chaosu decyzyjnego.</span>
+					</h1>
+					<h1 class="text-heading-1 leading-[1.15] text-white">
+						<div class="kinetic-line-left will-change-transform whitespace-nowrap py-2 drop-shadow-2xl">
+							Hipoteka bez
+						</div>
+						<div
+							class="kinetic-line-right will-change-transform whitespace-nowrap text-white/80 md:ml-[10vw] py-2 drop-shadow-2xl">
+							chaosu decyzyjnego.
+						</div>
+					</h1>
+				</div>
 
-			<!-- Asymmetric Subhead & CTA -->
-			<div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-12 items-end">
-				<div class="md:col-start-8 md:col-span-5 flex flex-col items-start gap-8 opacity-0" id="hero-content">
-					<p class="text-body-lead">
+				<!-- Subhead & CTA -->
+				<div class="flex flex-col items-start gap-8 opacity-0" id="hero-content">
+					<p class="text-body-lead text-gray-200">
 						Od planów do kluczy.<br />
 						Projektuję finansowanie nieruchomości <br />dla wymagających klientów indywidualnych i biznesu.
 					</p>
 
 					<a href="#contact" class="group flex items-center gap-4 hover-trigger">
 						<div
-							class="w-12 h-12 rounded-full border border-black flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all duration-300">
+							class="w-14 h-14 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
 							<span class="transform group-hover:-rotate-45 transition-transform duration-300">↓</span>
 						</div>
 						<span class="text-sm uppercase tracking-widest font-medium">Rozpocznij współpracę</span>
@@ -53,24 +60,248 @@
 		</div>
 	</div>
 
-	<!-- Scroll Indicator -->
-	<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-		<div class="w-[1px] h-12 bg-black overflow-hidden relative">
-			<div
-				class="absolute top-0 left-0 w-full h-full bg-white -translate-y-full animate-[scrollLine_2s_infinite]">
+	<!-- Stats Section (Replaces the Heart CTA) -->
+	<div class="hero-stats">
+		<div class="flex gap-12">
+			<div>
+				<p class="text-4xl font-medium text-black tracking-tight">6 mln</p>
+				<p class="text-xs text-gray-500 mt-2 uppercase tracking-wide font-medium">Zysk netto</p>
+			</div>
+			<div>
+				<p class="text-4xl font-medium text-black tracking-tight">315</p>
+				<p class="text-xs text-gray-500 mt-2 uppercase tracking-wide font-medium">Projektów</p>
+			</div>
+			<div>
+				<p class="text-4xl font-medium text-black tracking-tight">120k</p>
+				<p class="text-xs text-gray-500 mt-2 uppercase tracking-wide font-medium">Klientów</p>
 			</div>
 		</div>
 	</div>
 </section>
 
 <style>
-	@keyframes scrollLine {
-		0% {
-			transform: translateY(-100%);
+	/* 
+       VARIABLES for Geometry 
+       This makes it easier to adjust the massive cutout size.
+    */
+	:root {
+		--cutout-width: 600px;
+		--cutout-height: 220px;
+		--hero-radius: 3.5rem; /* 56px */
+		--illusion-size: 80px;
+		--bg-stats: #f9f9f9;
+	}
+
+	.hero {
+		top: 5rem;
+		width: 100%;
+		/* Match previous generic Hero sizing */
+		min-height: 95vh;
+		max-width: 1400px;
+		margin: 0 auto; /* Centered */
+		padding: 1.5rem; /* Outer padding matching prev design */
+
+		position: relative;
+		/* background: #fff; */ /* Not needed, we rely on contents */
+		/* border-radius: var(--hero-radius); */ /* The hero wrapper itself doesn't need radius, the BOX does */
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	/* 
+       WRAPPER FOR THE IMAGE + ILLUSIONS 
+    */
+	.hero-box {
+		position: relative;
+		width: 100%;
+		height: calc(100vh - 3rem); /* Fill screen minus padding */
+		background: black;
+		border-radius: var(--hero-radius);
+		overflow: hidden;
+		/* Clips the image but allows pseudo elements inside? No, wait. */
+		/* 
+           The User's code had overflow:hidden on .hero, and .hero-box was inside.
+           We need the "Spikes" (pseudo-elements) to be visible ON TOP of the image corners.
+           We can create the shape by having .hero-box overflow:hidden BUT excluding the corner?
+           Actually, the user's logic was:
+           .hero (white bg, radius)
+             ::after (white block BR)
+           .hero-box (relative)
+             ::after (illusion right)
+             ::before (illusion top)
+             img (radius TL TR BL)
+             
+           We need to replicate this precisely.
+        */
+		border-bottom-right-radius: 0; /* Square this corner for the cutout */
+	}
+
+	.hero {
+		overflow: hidden;
+	}
+
+	.hero-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* Image also needs consistent radii */
+		/* border-radius: inherit; */ /* Doesn't work well if parent is 0 */
+		border-radius: var(--hero-radius) var(--hero-radius) 0 var(--hero-radius);
+	}
+
+	/* 
+       CORNER ILLUSIONS (The "Liquid" Spikes)
+       These create the curved negative space connecting the Stats Box to the Image.
+    */
+	.hero-box::after {
+		/* Right Illusion (Connects Horizontally) */
+		content: '';
+		position: absolute;
+		width: var(--illusion-size);
+		height: var(--illusion-size);
+		bottom: 0;
+		right: var(--cutout-width); /* Push left by stats width */
+		background: transparent;
+		border-radius: 0 0 var(--hero-radius) 0;
+		box-shadow: 10px 10px 0 0 var(--bg-stats); /* The fill color */
+		z-index: 20;
+		pointer-events: none;
+	}
+
+	.hero-box::before {
+		/* Top Illusion (Connects Vertically) */
+		content: '';
+		position: absolute;
+		width: var(--illusion-size);
+		height: var(--illusion-size);
+		bottom: var(--cutout-height); /* Push up by stats height */
+		right: 0;
+		background: transparent;
+		border-radius: 0 0 var(--hero-radius) 0;
+		box-shadow: 10px 10px 0 0 var(--bg-stats);
+		z-index: 20;
+		pointer-events: none;
+	}
+
+	/* 
+       STATS BLOCK (The "Cutout" Content)
+    */
+	.hero-stats {
+		position: absolute;
+		bottom: 1.5rem; /* Match hero padding logic? No, absolute to the section */
+		right: 1.5rem; /* Inside the section padding */
+
+		/* Size matches the cutout variables - accounting for padding? 
+           Actually, let's hardcode the box to match the "hole". 
+           The "hole" is created by the illusions pressing against it.
+        */
+		width: var(--cutout-width);
+		height: var(--cutout-height);
+
+		background: var(--bg-stats);
+		border-radius: var(--hero-radius) 0 var(--hero-radius) 0; /* TL is rounded, BR is rounded (if card). User had 32px. */
+		/* Wait, user Stats CTA had radius 32px. 
+           In the "Second Card" logic:
+           .cta { border-radius: 20px } --> This is the box itself.
+            illusions connect to it.
+           
+           We want the TOP LEFT of this box to be convex rounded?
+           Actually, the ilusiones (border-radius: 0 0 32px 0) form a CONCAVE curve against the image.
+           The Stats box itself sits in the corner.
+           Let's give the Stats box a rounded Top-left corner to match the flow? 
+           
+           User's code: 
+           .hero-cta { border-radius: 32px; } (All corners)
+           
+           Let's stick to consistent 3.5rem (var(--hero-radius)).
+        */
+		border-radius: var(--hero-radius);
+		border-top-right-radius: 0; /* Flush right? No */
+		border-bottom-left-radius: 0; /* Flush bottom? No */
+		/* Actually, to fit the corner exactly: */
+		border-top-left-radius: var(--hero-radius);
+
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: black;
+		z-index: 30;
+	}
+
+	/* Content Positioning */
+	.hero-content {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-left: 5vw; /* Responsive left padding */
+		pointer-events: none; /* Let clicks pass through */
+	}
+
+	.hero-content > * {
+		pointer-events: auto;
+	}
+
+	/* Responsive Adjustments */
+	@media (max-width: 1024px) {
+		:root {
+			--cutout-width: 450px;
+			--cutout-height: 180px;
+			--hero-radius: 2rem;
+			--illusion-size: 60px;
 		}
-		100% {
-			transform: translateY(100%);
+
+		.hero-stats {
+			padding: 1rem;
 		}
+		.hero-stats .text-4xl {
+			font-size: 2rem;
+		}
+	}
+
+	@media (max-width: 768px) {
+		/* Mobile Stack */
+		.hero-box {
+			border-radius: var(--hero-radius); /* Restore full radius */
+			border-bottom-right-radius: var(--hero-radius);
+			height: 60vh;
+		}
+
+		/* Hide illusions/cutout on mobile, just stack stats */
+		.hero-box::after,
+		.hero-box::before {
+			display: none;
+		}
+
+		.hero-stats {
+			position: relative;
+			bottom: auto;
+			right: auto;
+			width: 100%;
+			height: auto;
+			margin-top: 1rem;
+			border-radius: var(--hero-radius);
+			padding: 2rem;
+		}
+
+		.hero {
+			height: auto;
+			display: block;
+		}
+	}
+
+	.hero-box::after,
+	.hero-box::before {
+		box-shadow: 28px 8px 0 var(--bg-stats);
+	}
+
+	.hero-stats {
+		border-radius: var(--hero-radius) 0 0 0;
 	}
 </style>
 
