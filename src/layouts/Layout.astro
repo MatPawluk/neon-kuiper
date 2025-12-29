@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/600.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Eksperckie wsparcie w finansowaniu nieruchomości." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<div id="smooth-wrapper">
+			<div id="smooth-content">
+				<slot />
+			</div>
+		</div>
+		
+		<script>
+            // Global GSAP Init (optional, mainly for registering plugins if needed globally)
+            import { gsap } from "gsap";
+            import { ScrollTrigger } from "gsap/ScrollTrigger";
+            
+            gsap.registerPlugin(ScrollTrigger);
+		</script>
+	</body>
+</html>

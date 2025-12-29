@@ -1,0 +1,53 @@
+---
+import Section from './Section.astro';
+---
+
+<Section id="solution" class="py-24 md:py-32 bg-[var(--color-bg-primary)]">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <!-- Left: Headline -->
+        <div class="solution-content">
+            <h2 class="text-heading-2 mb-8">Twoja przewaga w negocjacjach.</h2>
+        </div>
+
+        <!-- Right: Text Body -->
+        <div class="solution-content">
+            <p class="text-body-lead mb-6">
+                Przejmuję <span class="text-[var(--color-text-primary)] font-medium">cały proces</span>. Analizuję zapisy drobnym drukiem, negocjuję stawki niedostępne dla klientów indywidualnych i gwarantuję bezpieczeństwo każdej transakcji.
+            </p>
+            <p class="text-body mb-8">
+                Dzięki latom pracy "po drugiej stronie" wiem, jak myślą analitycy bankowi. Wykorzystuję tę wiedzę, by budować wnioski, które są akceptowane szybciej i na lepszych warunkach.
+            </p>
+            
+            <div class="flex items-center gap-4 group cursor-pointer">
+                <span class="text-sm font-medium border-b border-black pb-1 group-hover:pr-2 transition-all">Dowiedz się więcej o procesie</span>
+                <span class="text-lg group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+        </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+  
+    gsap.registerPlugin(ScrollTrigger);
+
+    const inputs = document.querySelectorAll('.solution-content');
+
+    inputs.forEach((box) => {
+        gsap.fromTo(box, 
+            { y: 50, opacity: 0 },
+            { 
+                y: 0, 
+                opacity: 1, 
+                duration: 1, 
+                scrollTrigger: {
+                    trigger: box,
+                    start: "top 85%"
+                }
+            }
+        );
+    });
+</script>

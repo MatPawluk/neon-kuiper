@@ -1,0 +1,36 @@
+---
+import Section from './Section.astro';
+---
+
+<Section id="contact" class="py-32 bg-white">
+  <div class="container-custom flex flex-col items-center text-center">
+    <h2 class="text-heading-1 mb-8 max-w-4xl tracking-tighter opacity-0" id="cta-heading">Zacznijmy od rozmowy.</h2>
+    <p class="text-body-lead mb-12 max-w-xl opacity-0" id="cta-sub">
+        Bez zobowiązań. Sprawdźmy, czy mogę Ci pomóc zrealizować Twoje plany.
+    </p>
+    
+    <a href="mailto:kontakt@kowalski.pl" class="btn-primary opacity-0" id="cta-btn">
+        Umów bezpłatną konsultację
+    </a>
+  </div>
+</Section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = document.getElementById('contact');
+    if (section) {
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: "top 60%"
+            }
+        });
+        
+        tl.to('#cta-heading', { opacity: 1, y: 0, duration: 1 })
+          .to('#cta-sub', { opacity: 1, y: 0, duration: 1 }, "-=0.8")
+          .to('#cta-btn', { opacity: 1, y: 0, duration: 0.8 }, "-=0.8");
+    }
+</script>

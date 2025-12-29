@@ -1,0 +1,42 @@
+---
+import Section from './Section.astro';
+---
+
+<Section id="trust" class="py-24 bg-[#F2F2F2]">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+        <div class="proof-item opacity-0">
+            <p class="text-5xl md:text-6xl font-medium mb-2">140<span class="text-2xl text-[var(--color-text-secondary)]">mln+</span></p>
+            <p class="text-sm uppercase tracking-wide text-[var(--color-text-secondary)]">Uruchomionych środków</p>
+        </div>
+        <div class="proof-item opacity-0">
+            <p class="text-5xl md:text-6xl font-medium mb-2">12<span class="text-2xl text-[var(--color-text-secondary)]">lat</span></p>
+            <p class="text-sm uppercase tracking-wide text-[var(--color-text-secondary)]">W bankowości korporacyjnej</p>
+        </div>
+        <div class="proof-item opacity-0">
+             <p class="text-5xl md:text-6xl font-medium mb-2">350<span class="text-2xl text-[var(--color-text-secondary)]">+</span></p>
+            <p class="text-sm uppercase tracking-wide text-[var(--color-text-secondary)]">Zadowolonych rodzin</p>
+        </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = document.getElementById('trust');
+    if(section) {
+        gsap.to(section.querySelectorAll('.proof-item'), {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: section,
+                start: "top 80%"
+            }
+        });
+    }
+</script>

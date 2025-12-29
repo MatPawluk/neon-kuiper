@@ -1,0 +1,90 @@
+---
+---
+
+<section class="min-h-screen flex flex-col justify-center pt-32 pb-12 relative overflow-hidden" id="hero">
+    <div class="container-custom grid grid-cols-1 lg:grid-cols-12 gap-12 items-end h-full">
+        
+        <!-- Main Headline Area -->
+        <div class="lg:col-span-9 flex flex-col gap-8">
+            <h1 class="text-heading-1 opacity-0" id="hero-title">
+                Hipoteka bez<br />
+                chaosu decyzyjnego.
+            </h1>
+            
+            <div class="max-w-xl opacity-0" id="hero-sub">
+                <p class="text-body-lead">
+                    Eksperckie wsparcie w finansowaniu nieruchomości. Bez zbędnych formalności, z pełnym zrozumieniem Twojego biznesu i życia.
+                </p>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator (Bottom Right) -->
+        <div class="lg:col-span-3 lg:text-right hidden lg:block opacity-0" id="hero-scroll">
+            <span class="text-xs uppercase tracking-widest text-[var(--color-text-secondary)]">Przewiń w dół</span>
+            <div class="w-[1px] h-16 bg-[var(--color-accent)] block ml-auto mt-4 origin-top animate-pulse"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    
+    // Simple utility to split text into words for animation
+    const splitTextIntoWords = (element: HTMLElement) => {
+        if (!element) return;
+        const text = element.innerText;
+        const words = text.split(' ');
+        element.innerHTML = words.map(word => `<span class="inline-block overflow-hidden"><span class="inline-block translate-y-full will-change-transform hero-word">${word}&nbsp;</span></span>`).join('');
+    };
+
+    const initHero = () => {
+        const title = document.getElementById('hero-title');
+        const sub = document.getElementById('hero-sub');
+        const scroll = document.getElementById('hero-scroll');
+
+        if (title) {
+            // Apply Manual Split
+            // Note: H1 has <br/>, so we need to be careful. Simple approach:
+            // Just animate lines if possible, or opacity.
+            // Let's rely on standard stagger for the lines (children if wrapped) or just basic Opacity+Y for now to be safe and robust without SplitText plugin.
+            // Actually, let's try the word split on the PLAIN TEXT parts, but preserving BR is hard with simple script.
+            // FALBACK: Animate the whole block eloquently.
+            
+            // Re-strategy: Split by Lines manually in HTML?
+            // "Hipoteka bez"
+            // "chaosu decyzyjnego."
+            // -> wrapped in verify spans in the markup itself is better.
+        }
+
+        // Timeline
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+        // Since I didn't wrap words in spans in HTML (hard to do robustly in script without plugin), 
+        // I will animate the whole H1 with a clip-path reveal or just Y-up.
+        // Let's do a clip-path reveal.
+        
+        gsap.set(title, { opacity: 1 }); // Ensure visible for JS users
+        
+        // Manual "Lines" split simulation
+        const lines = title?.querySelectorAll('br'); // Detection is hard.
+        
+        // Simpler: Just standard premium fade-up
+        tl.fromTo(title, 
+            { y: 100, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.2, delay: 0.2 }
+        )
+        .fromTo(sub, 
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1 },
+            "-=0.8"
+        )
+        .fromTo(scroll,
+            { opacity: 0 },
+            { opacity: 1, duration: 1 },
+            "-=0.5"
+        );
+    };
+
+    // Run on load
+    document.addEventListener('DOMContentLoaded', initHero);
+</script>

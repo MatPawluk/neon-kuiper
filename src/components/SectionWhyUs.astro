@@ -1,0 +1,42 @@
+---
+import Section from './Section.astro';
+---
+
+<Section id="why-us" class="py-24 md:py-32 bg-[var(--color-bg-primary)]">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+             <h2 class="text-heading-2 sticky top-32">Nie jestem bankiem.<br>Jestem po Twojej stronie.</h2>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6 flex flex-col gap-12 text-content-y-stagger">
+            <div>
+                <h3 class="text-xl font-medium mb-2">Niezależność</h3>
+                <p class="text-body-lead">Nie reprezentuję jednej instytucji. Dobieram rozwiązanie pod Ciebie, a nie pod targety sprzedażowe placówki.</p>
+            </div>
+            <div class="w-full h-[1px] bg-gray-200"></div>
+            <div>
+                <h3 class="text-xl font-medium mb-2">Szybkość</h3>
+                <p class="text-body-lead">Dzięki bezpośrednim kontaktom z analitykami, uzyskuję decyzje wstępne często w 48h.</p>
+            </div>
+             <div class="w-full h-[1px] bg-gray-200"></div>
+            <div>
+                <h3 class="text-xl font-medium mb-2">Dostępność</h3>
+                <p class="text-body-lead">Masz mój prywatny numer. Bez infolinii, bez botów, bez czekania na "konsultanta".</p>
+            </div>
+        </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.text-content-y-stagger > *').forEach((el: any) => {
+        gsap.fromTo(el, 
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 85%" } }
+        );
+    });
+</script>
