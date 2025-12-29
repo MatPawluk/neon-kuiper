@@ -1,26 +1,30 @@
 ---
 ---
 
-<header class="fixed top-0 left-0 w-full z-50 px-6 py-6 transition-all duration-300" id="main-header">
-    <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+<header class="fixed top-0 left-0 w-full z-50 px-6 py-8 transition-all duration-300 mix-blend-exclusion" id="main-header">
+    <div class="max-w-[1400px] mx-auto flex justify-between items-center text-white">
         <!-- Logo -->
-        <a href="/" class="text-lg font-medium tracking-tight z-50 mix-blend-difference text-[var(--color-text-primary)]">
-            KOWALSKI <span class="text-[var(--color-accent-dark)]">FINANCE</span>
+        <a href="/" class="text-lg font-medium tracking-tight hover-trigger relative group overflow-hidden">
+            <span class="inline-block transition-transform duration-500 ease-out group-hover:-translate-y-full">KOWALSKI FINANCE</span>
+            <span class="absolute top-0 left-0 inline-block translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 text-[var(--color-accent)]">KOWALSKI FINANCE</span>
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8">
-            <a href="#challenges" class="text-sm font-medium hover:text-[var(--color-text-secondary)] transition-colors">Wyzwania</a>
-            <a href="#process" class="text-sm font-medium hover:text-[var(--color-text-secondary)] transition-colors">Proces</a>
-            <a href="#why-us" class="text-sm font-medium hover:text-[var(--color-text-secondary)] transition-colors">O mnie</a>
+        <nav class="hidden md:flex items-center gap-10">
+            {['Wyzwania', 'Proces', 'O mnie'].map((item) => (
+                <a href={`#${item === 'O mnie' ? 'why-us' : item === 'Wyzwania' ? 'challenges' : 'process'}`} class="text-sm font-medium hover-trigger relative group overflow-hidden block h-5">
+                    <span class="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full" data-text={item}>{item}</span>
+                    <span class="block absolute top-0 left-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] translate-y-full group-hover:translate-y-0 text-[var(--color-accent)]" data-text={item}>{item}</span>
+                </a>
+            ))}
         </nav>
 
         <!-- CTA -->
-        <a href="#contact" class="hidden md:inline-flex text-sm font-medium border border-[var(--color-text-primary)] px-5 py-2 hover:bg-[var(--color-text-primary)] hover:text-white transition-colors">
+        <a href="#contact" class="hidden md:inline-flex text-sm font-medium border border-white/30 px-6 py-3 hover:bg-white hover:text-black transition-all duration-300 rounded-full hover-trigger">
             Współpraca
         </a>
 
-        <!-- Mobile Menu Toggle (Visual Only for MVP) -->
+        <!-- Mobile Menu Toggle -->
         <button class="md:hidden text-sm uppercase font-medium">Menu</button>
     </div>
 </header>

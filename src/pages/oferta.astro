@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Section from '../components/Section.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Oferta | Kowalski Finance">
+    <Header />
+    <main class="pt-32">
+        <Section class="py-24">
+            <div class="container-custom">
+                <h1 class="text-heading-1 mb-16">Oferta</h1>
+                
+                <div class="space-y-24">
+                    <!-- Item 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-gray-200 pt-12">
+                        <h2 class="text-heading-2">Kredyt Hipoteczny</h2>
+                        <div>
+                            <p class="text-body-lead mb-6">Kompleksowa obsługa procesu zakupu nieruchomości. Od analizy zdolności, przez wybór banku, aż po uruchomienie środków.</p>
+                            <ul class="text-body space-y-2 list-disc list-inside">
+                                <li>Zakup mieszkania / domu (rynek pierwotny i wtórny)</li>
+                                <li>Budowa domu systemem gospodarczym</li>
+                                <li>Refinansowanie obecnego kredytu</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-gray-200 pt-12">
+                        <h2 class="text-heading-2">Kredyt Firmowy</h2>
+                        <div>
+                             <p class="text-body-lead mb-6">Finansowanie rozwoju Twojego biznesu. Kredyty obrotowe, inwestycyjne i na start.</p>
+                             <ul class="text-body space-y-2 list-disc list-inside">
+                                <li>Finansowanie nieruchomości komercyjnych</li>
+                                <li>Linie kredytowe w rachunku</li>
+                                <li>Kredyty inwestycyjne pod dotacje UE</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-gray-200 pt-12">
+                        <h2 class="text-heading-2">Leasing</h2>
+                        <div>
+                             <p class="text-body-lead mb-6">Szybkie finansowanie środków trwałych. Samochody, maszyny, sprzęt IT i medyczny.</p>
+                             <ul class="text-body space-y-2 list-disc list-inside">
+                                <li>Leasing operacyjny i finansowy</li>
+                                <li>Leasing zwrotny</li>
+                                <li>Wynajem długoterminowy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    </main>
+    <Footer />
+</Layout>

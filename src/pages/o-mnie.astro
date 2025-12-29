@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Section from '../components/Section.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="O mnie | Kowalski Finance">
+    <Header />
+    <main class="pt-32">
+        <Section class="py-24">
+            <div class="container-custom">
+                <div class="max-w-4xl">
+                     <p class="text-sm uppercase tracking-widest text-[var(--color-text-secondary)] mb-6">Moja Filozofia</p>
+                    <h1 class="text-heading-1 mb-12">Finanse to relacje.<br>Nie transakcje.</h1>
+                    
+                    <div class="text-body-lead space-y-8">
+                        <p>
+                            Od ponad 12 lat działam na styku bankowości i biznesu. Zaczynałem w korporacyjnych strukturach największych banków w Polsce, gdzie nauczyłem się, jak działają procesy decyzyjne „od kuchni”.
+                        </p>
+                        <p>
+                            Widziałem, jak często klienci byli traktowani jak kolejne numery w systemie CRM. Brakowało empatii, zrozumienia specyfiki ich branży czy sytuacji życiowej.
+                        </p>
+                        <p>
+                            Dlatego postanowiłem działać na własny rachunek. Jako niezależny ekspert, moim jedynym "targetem" jest skuteczność i spokój moich Klientów.
+                        </p>
+                    </div>
+
+                    <div class="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-medium mb-4">Edukacja</h3>
+                            <p class="text-body">Szkoła Główna Handlowa w Warszawie<br>Finanse i Rachunkowość, 2010</p>
+                        </div>
+                        <div>
+                             <h3 class="text-2xl font-medium mb-4">Certyfikaty</h3>
+                            <p class="text-body">Europejski Certyfikat Bankowca (EFCB)<br>Licencja KNF Pośrednika Kredytowego</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    </main>
+    <Footer />
+</Layout>

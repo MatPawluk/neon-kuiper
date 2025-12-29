@@ -22,7 +22,15 @@ const { title, description = "Eksperckie wsparcie w finansowaniu nieruchomości.
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
-	<body>
+	<body class="cursor-none"> <!-- Hide default cursor for custom one -->
+        
+        <!-- Noise Overlay -->
+        <div class="fixed inset-0 z-[9999] pointer-events-none opacity-[0.035] mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+
+        <!-- Custom Cursor -->
+        <div id="custom-cursor" class="fixed top-0 left-0 w-4 h-4 bg-black rounded-full pointer-events-none z-[10000] mix-blend-difference transition-transform duration-100 ease-out translate-x-[-50%] translate-y-[-50%] hidden md:block"></div>
+        <div id="cursor-follower" class="fixed top-0 left-0 w-12 h-12 border border-black rounded-full pointer-events-none z-[9999] opacity-20 transition-transform duration-300 ease-out translate-x-[-50%] translate-y-[-50%] hidden md:block"></div>
+
 		<div id="smooth-wrapper">
 			<div id="smooth-content">
 				<slot />
@@ -30,11 +38,74 @@ const { title, description = "Eksperckie wsparcie w finansowaniu nieruchomości.
 		</div>
 		
 		<script>
-            // Global GSAP Init (optional, mainly for registering plugins if needed globally)
+            import Lenis from 'lenis';
             import { gsap } from "gsap";
             import { ScrollTrigger } from "gsap/ScrollTrigger";
             
             gsap.registerPlugin(ScrollTrigger);
+
+            // Initialize Lenis Smooth Scroll
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                smoothTouch: false,
+                touchMultiplier: 2,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+
+            requestAnimationFrame(raf);
+
+            // Integrate Lenis with ScrollTrigger
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+
+            // Custom Cursor Logic
+            const cursor = document.getElementById('custom-cursor');
+            const follower = document.getElementById('cursor-follower');
+            
+            if (cursor && follower) {
+                let mouseX = 0;
+                let mouseY = 0;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    
+                    // Simple direct follow without GSAP for max performance on cursor
+                    cursor.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+                    
+                    // Laggy follower
+                    gsap.to(follower, {
+                        x: mouseX,
+                        y: mouseY,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                });
+
+                // Hover Effects
+                const hoverables = document.querySelectorAll('a, button, .hover-trigger');
+                hoverables.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        gsap.to(cursor, { scale: 0, duration: 0.2 });
+                        gsap.to(follower, { scale: 1.5, borderColor: 'transparent', backgroundColor: 'rgba(0,0,0,0.1)', duration: 0.3 });
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        gsap.to(cursor, { scale: 1, duration: 0.2 });
+                        gsap.to(follower, { scale: 1, borderColor: 'black', backgroundColor: 'transparent', duration: 0.3 });
+                    });
+                });
+            }
 		</script>
 	</body>
 </html>

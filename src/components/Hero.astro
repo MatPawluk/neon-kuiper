@@ -1,90 +1,114 @@
 ---
 ---
 
-<section class="min-h-screen flex flex-col justify-center pt-32 pb-12 relative overflow-hidden" id="hero">
-    <div class="container-custom grid grid-cols-1 lg:grid-cols-12 gap-12 items-end h-full">
-        
-        <!-- Main Headline Area -->
-        <div class="lg:col-span-9 flex flex-col gap-8">
-            <h1 class="text-heading-1 opacity-0" id="hero-title">
-                Hipoteka bez<br />
-                chaosu decyzyjnego.
-            </h1>
-            
-            <div class="max-w-xl opacity-0" id="hero-sub">
-                <p class="text-body-lead">
-                    Eksperckie wsparcie w finansowaniu nieruchomości. Bez zbędnych formalności, z pełnym zrozumieniem Twojego biznesu i życia.
-                </p>
-            </div>
+<section class="min-h-[110vh] flex flex-col justify-center relative overflow-hidden" id="hero">
+    
+    <!-- Abstract Geometric Background Element -->
+    <div class="absolute top-1/2 right-[-10%] md:right-[5%] w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] -translate-y-1/2 opacity-20 pointer-events-none z-0 mix-blend-multiply">
+        <div class="w-full h-full border border-gray-300 rounded-full animate-[spin_60s_linear_infinite] opacity-50 relative">
+             <!-- Inner rings for some geometric complexity -->
+             <div class="absolute inset-[10%] border border-gray-300 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
+             <div class="absolute inset-[25%] border border-gray-400 rounded-full animate-[spin_20s_linear_infinite]"></div>
+             <div class="absolute inset-[40%] border border-gray-300 rounded-full animate-[spin_30s_linear_infinite_reverse]"></div>
         </div>
+    </div>
 
-        <!-- Scroll Indicator (Bottom Right) -->
-        <div class="lg:col-span-3 lg:text-right hidden lg:block opacity-0" id="hero-scroll">
-            <span class="text-xs uppercase tracking-widest text-[var(--color-text-secondary)]">Przewiń w dół</span>
-            <div class="w-[1px] h-16 bg-[var(--color-accent)] block ml-auto mt-4 origin-top animate-pulse"></div>
+    <div class="container-custom relative z-10 pt-32">
+        <div class="flex flex-col gap-8 md:gap-12">
+            
+            <!-- Kinetic Headline -->
+            <div class="relative">
+                <h1 class="text-heading-1 leading-[0.9] overflow-hidden mix-blend-darken">
+                    <div class="kinetic-line-left will-change-transform whitespace-nowrap">
+                        Hipoteka bez
+                    </div>
+                    <div class="kinetic-line-right will-change-transform whitespace-nowrap text-[var(--color-text-secondary)] md:ml-[10vw]">
+                        chaosu decyzyjnego.
+                    </div>
+                </h1>
+            </div>
+            
+            <!-- Asymmetric Subhead & CTA -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-12 items-end">
+                <div class="md:col-start-8 md:col-span-5 flex flex-col items-start gap-8 opacity-0" id="hero-content">
+                    <p class="text-body-lead">
+                        Od planów do kluczy.<br>
+                        Projektuję finansowanie nieruchomości <br>dla wymagających klientów indywidualnych i biznesu.
+                    </p>
+                    
+                    <a href="#contact" class="group flex items-center gap-4 hover-trigger">
+                         <div class="w-12 h-12 rounded-full border border-black flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all duration-300">
+                            <span class="transform group-hover:-rotate-45 transition-transform duration-300">↓</span>
+                         </div>
+                         <span class="text-sm uppercase tracking-widest font-medium">Rozpocznij współpracę</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <div class="w-[1px] h-12 bg-black overflow-hidden relative">
+            <div class="absolute top-0 left-0 w-full h-full bg-white -translate-y-full animate-[scrollLine_2s_infinite]"></div>
         </div>
     </div>
 </section>
 
+<style>
+    @keyframes scrollLine {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+    }
+</style>
+
 <script>
     import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
     
-    // Simple utility to split text into words for animation
-    const splitTextIntoWords = (element: HTMLElement) => {
-        if (!element) return;
-        const text = element.innerText;
-        const words = text.split(' ');
-        element.innerHTML = words.map(word => `<span class="inline-block overflow-hidden"><span class="inline-block translate-y-full will-change-transform hero-word">${word}&nbsp;</span></span>`).join('');
-    };
+    gsap.registerPlugin(ScrollTrigger);
 
-    const initHero = () => {
-        const title = document.getElementById('hero-title');
-        const sub = document.getElementById('hero-sub');
-        const scroll = document.getElementById('hero-scroll');
+    const initHeroV2 = () => {
+        // Kinetic Type Scroll Effect
+        gsap.to('.kinetic-line-left', {
+            x: -100, // Move left
+            scrollTrigger: {
+                trigger: '#hero',
+                start: "top top",
+                end: "bottom top",
+                scrub: 1
+            }
+        });
 
-        if (title) {
-            // Apply Manual Split
-            // Note: H1 has <br/>, so we need to be careful. Simple approach:
-            // Just animate lines if possible, or opacity.
-            // Let's rely on standard stagger for the lines (children if wrapped) or just basic Opacity+Y for now to be safe and robust without SplitText plugin.
-            // Actually, let's try the word split on the PLAIN TEXT parts, but preserving BR is hard with simple script.
-            // FALBACK: Animate the whole block eloquently.
-            
-            // Re-strategy: Split by Lines manually in HTML?
-            // "Hipoteka bez"
-            // "chaosu decyzyjnego."
-            // -> wrapped in verify spans in the markup itself is better.
-        }
+        gsap.to('.kinetic-line-right', {
+            x: 50, // Move right
+            scrollTrigger: {
+                trigger: '#hero',
+                start: "top top",
+                end: "bottom top",
+                scrub: 1
+            }
+        });
 
-        // Timeline
+        // Entrance Animation
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-        // Since I didn't wrap words in spans in HTML (hard to do robustly in script without plugin), 
-        // I will animate the whole H1 with a clip-path reveal or just Y-up.
-        // Let's do a clip-path reveal.
         
-        gsap.set(title, { opacity: 1 }); // Ensure visible for JS users
-        
-        // Manual "Lines" split simulation
-        const lines = title?.querySelectorAll('br'); // Detection is hard.
-        
-        // Simpler: Just standard premium fade-up
-        tl.fromTo(title, 
+        tl.fromTo('.kinetic-line-left', 
             { y: 100, opacity: 0 },
             { y: 0, opacity: 1, duration: 1.2, delay: 0.2 }
         )
-        .fromTo(sub, 
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1 },
-            "-=0.8"
+        .fromTo('.kinetic-line-right', 
+            { y: 100, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.2 },
+            "-=1.0"
         )
-        .fromTo(scroll,
-            { opacity: 0 },
-            { opacity: 1, duration: 1 },
+        .fromTo('#hero-content', 
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1 },
             "-=0.5"
         );
     };
 
-    // Run on load
-    document.addEventListener('DOMContentLoaded', initHero);
+    document.addEventListener('DOMContentLoaded', initHeroV2);
 </script>
