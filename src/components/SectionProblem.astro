@@ -1,71 +1,89 @@
 ---
 import Section from './Section.astro';
+import CardOverlay from './CardOverlay.astro';
+import img1 from '../assets/sektion2-img1.jpeg';
+import img2 from '../assets/sektion2-img2.jpeg';
+import img3 from '../assets/sektion2-img3.jpeg';
 
 const challenges = [
-  {
-    title: "Ukryte koszty",
-    desc: "Marże, prowizje i ubezpieczenia, których nie widać na pierwszy rzut oka w ofertach promocyjnych."
-  },
-  {
-    title: "Miesiące oczekiwania",
-    desc: "Procesowanie wniosku  na własną rękę często oznacza odbijanie się od infolinii i nieskończone donoszenie dokumentów."
-  },
-  {
-    title: "Skomplikowany język",
-    desc: "Umowy kredytowe są pisane przez prawników dla banków. Nie dla Ciebie."
-  }
+	{
+		title: 'Ukryte koszty',
+		desc: 'Marże, prowizje i ubezpieczenia, których nie widać na pierwszy rzut oka w ofertach promocyjnych.',
+		image: img1,
+	},
+	{
+		title: 'Miesiące oczekiwania',
+		desc: 'Procesowanie wniosku  na własną rękę często oznacza odbijanie się od infolinii i nieskończone donoszenie dokumentów.',
+		image: img2,
+	},
+	{
+		title: 'Skomplikowany język',
+		desc: 'Umowy kredytowe są pisane przez prawników dla banków. Nie dla Ciebie.',
+		image: img3,
+	},
 ];
 ---
 
-<Section id="challenges" class="py-24 md:py-32 bg-white">
-  <div class="container-custom">
-    <div class="max-w-3xl mb-16">
-      <h2 class="text-heading-2 mb-6 reveal-text">Rynek kredytów bywa nieprzejrzysty.</h2>
-      <div class="w-full h-[1px] bg-[var(--color-accent)] origin-left scale-x-0 reveal-line"></div>
-    </div>
+<Section id="challenges" class="py-24 md:py-32 bg-[#f9f9f9]">
+	<div class="container-custom">
+		<div class="max-w-3xl mb-16">
+			<h2 class="text-heading-2 mb-6 reveal-text text-black">Rynek kredytów bywa nieprzejrzysty.</h2>
+			<div class="w-full h-[1px] bg-[var(--color-accent)] origin-left scale-x-0 reveal-line"></div>
+		</div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-      {challenges.map((item, index) => (
-        <div class="challenge-item opacity-0 translate-y-8">
-          <span class="text-xs font-mono text-[var(--color-accent-dark)] mb-4 block">0{index + 1}</span>
-          <h3 class="text-xl font-medium mb-3">{item.title}</h3>
-          <p class="text-body text-sm">{item.desc}</p>
-        </div>
-      ))}
-    </div>
-  </div>
+		<!-- Cards Layout -->
+		<div class="flex flex-wrap justify-center gap-10">
+			{
+				challenges.map((item, index) => (
+					<CardOverlay
+						title={item.title}
+						description={item.desc}
+						image={item.image}
+						index={index}
+						class="reveal-card opacity-0 translate-y-8"
+					/>
+				))
+			}
+		</div>
+	</div>
 </Section>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-  gsap.registerPlugin(ScrollTrigger);
+	gsap.registerPlugin(ScrollTrigger);
 
-  const section = document.getElementById('challenges');
-  
-  if (section) {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top 75%",
-      }
-    });
+	const section = document.getElementById('challenges');
 
-    tl.fromTo(section.querySelectorAll('.reveal-text'),
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8 }
-    )
-    .to(section.querySelectorAll('.reveal-line'), {
-      scaleX: 1,
-      duration: 1,
-      ease: "power3.inOut"
-    }, "-=0.6")
-    .to(section.querySelectorAll('.challenge-item'), {
-      opacity: 1,
-      y: 0,
-      stagger: 0.2,
-      duration: 0.8
-    }, "-=0.8");
-  }
+	if (section) {
+		const tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: section,
+				start: 'top 75%',
+			},
+		});
+
+		tl.fromTo(section.querySelectorAll('.reveal-text'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
+			.to(
+				section.querySelectorAll('.reveal-line'),
+				{
+					scaleX: 1,
+					duration: 1,
+					ease: 'power3.inOut',
+				},
+				'-=0.6',
+			)
+			.to(
+				section.querySelectorAll('.reveal-card'),
+				{
+					opacity: 1,
+					y: 0,
+					stagger: 0.2,
+					duration: 0.8,
+					ease: 'power3.out',
+				},
+				'-=0.6',
+			);
+	}
 </script>

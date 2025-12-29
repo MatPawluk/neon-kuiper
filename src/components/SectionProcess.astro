@@ -2,55 +2,134 @@
 import Section from './Section.astro';
 
 const steps = [
-  { id: "01", title: "Analiza Potrzeb", desc: "45 minut rozmowy online lub przy kawie. Określamy Twoją realną zdolność i cel." },
-  { id: "02", title: "Strategia", desc: "Selekcja 3 najlepszych ofert z 40 banków. Przedstawiam plusy i minusy każdej opcji." },
-  { id: "03", title: "Procesowanie", desc: "Kompletuję dokumenty, wypełniam wnioski. Ty tylko podpisujesz gotowy set." },
-  { id: "04", title: "Finalizacja", desc: "Asystuję przy podpisaniu umowy w banku i dopilnowuję uruchomienia środków." },
+	{
+		id: '01',
+		title: 'Analiza Potrzeb',
+		desc: '45 minut rozmowy online lub przy kawie. Określamy Twoją realną zdolność i cel.',
+	},
+	{
+		id: '02',
+		title: 'Strategia',
+		desc: 'Selekcja 3 najlepszych ofert z 40 banków. Przedstawiam plusy i minusy każdej opcji.',
+	},
+	{
+		id: '03',
+		title: 'Procesowanie',
+		desc: 'Kompletuję dokumenty, wypełniam wnioski. Ty tylko podpisujesz gotowy set.',
+	},
+	{
+		id: '04',
+		title: 'Finalizacja',
+		desc: 'Asystuję przy podpisaniu umowy w banku i dopilnowuję uruchomienia środków.',
+	},
 ];
 ---
 
 <Section id="process" class="py-24 md:py-32 bg-white">
-  <div class="container-custom">
-    <div class="mb-16 md:mb-24">
-       <h2 class="text-heading-2 reveal-process-title">Proces transparentny.<br>Krok po kroku.</h2>
-    </div>
+	<div class="container-custom">
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+			{/* Left Column - Sticky Title */}
+			<div class="lg:col-span-4 relative">
+				<div class="sticky top-32">
+					<h2 class="text-heading-2 reveal-process-title">
+						Proces transparentny.<br />
+						Krok po kroku.
+					</h2>
+					<p class="text-body text-gray-600 mt-6 text-lg max-w-sm reveal-process-desc">
+						Bez zbędnych formalności i niezrozumiałego żargonu. Przeprowadzę Cię przez cały proces aż do uruchomienia
+						środków.
+					</p>
+				</div>
+			</div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      {steps.map((step) => (
-        <div class="process-step opacity-0 translate-y-8 group border-t border-gray-200 pt-8 hover:border-black transition-colors duration-500">
-          <span class="text-sm font-mono text-[var(--color-text-secondary)] mb-4 block group-hover:text-black transition-colors">{step.id}</span>
-          <h3 class="text-lg font-medium mb-3">{step.title}</h3>
-          <p class="text-body text-sm leading-relaxed">{step.desc}</p>
-        </div>
-      ))}
-    </div>
-  </div>
+			{/* Right Column - Scrolling Steps */}
+			<div class="lg:col-span-8 relative">
+				{/* Vertical Line */}
+				<div class="absolute left-[19px] top-4 bottom-0 w-[1px] bg-gray-200 hidden md:block"></div>
+
+				<div class="space-y-24 md:space-y-32">
+					{
+						steps.map((step, index) => (
+							<div class="process-step relative flex flex-col md:flex-row gap-8 md:gap-16 opacity-0 translate-y-8">
+								{/* Timeline Indicator */}
+								<div class="hidden md:flex flex-col items-center">
+									<div class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center z-10 sticky top-[calc(50%-20px)] transition-colors duration-500 group-hover:border-black group-hover:bg-black group-hover:text-white">
+										<div class="w-2 h-2 rounded-full bg-black" />
+									</div>
+								</div>
+
+								{/* Mobile Number */}
+								<div class="md:hidden text-sm font-mono text-gray-400 mb-2">{step.id}</div>
+
+								{/* Content */}
+								<div class="flex-1 pt-2">
+									<h3 class="text-2xl md:text-3xl font-medium mb-4">{step.title}</h3>
+									<p class="text-body text-lg leading-relaxed text-gray-600 max-w-xl">{step.desc}</p>
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</div>
 </Section>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  gsap.registerPlugin(ScrollTrigger);
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-  const section = document.getElementById('process');
-   if (section) {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top 70%",
-      }
-    });
+	gsap.registerPlugin(ScrollTrigger);
 
-    tl.fromTo(section.querySelector('.reveal-process-title'),
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 }
-    )
-    .to(section.querySelectorAll('.process-step'), {
-      opacity: 1,
-      y: 0,
-      stagger: 0.15,
-      duration: 0.8
-    }, "-=0.4");
-  }
+	const steps = document.querySelectorAll('.process-step');
+
+	steps.forEach(step => {
+		gsap.to(step, {
+			scrollTrigger: {
+				trigger: step,
+				start: 'top 80%',
+				toggleActions: 'play none none reverse',
+			},
+			opacity: 1,
+			y: 0,
+			duration: 0.8,
+			ease: 'power2.out',
+		});
+	});
+
+	// Animate Title
+	const title = document.querySelector('.reveal-process-title');
+	const desc = document.querySelector('.reveal-process-desc');
+
+	if (title) {
+		gsap.fromTo(
+			title,
+			{ y: 30, opacity: 0 },
+			{
+				y: 0,
+				opacity: 1,
+				duration: 0.8,
+				scrollTrigger: {
+					trigger: title,
+					start: 'top 80%',
+				},
+			},
+		);
+	}
+	if (desc) {
+		gsap.fromTo(
+			desc,
+			{ y: 20, opacity: 0 },
+			{
+				y: 0,
+				opacity: 1,
+				duration: 0.8,
+				delay: 0.2,
+				scrollTrigger: {
+					trigger: title, // Synced with title
+					start: 'top 80%',
+				},
+			},
+		);
+	}
 </script>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import SectionProblem from '../components/SectionProblem.astro';
+import SectionPartners from '../components/SectionPartners.astro';
 import SectionSolution from '../components/SectionSolution.astro';
 import SectionProcess from '../components/SectionProcess.astro';
 import SectionWhyUs from '../components/SectionWhyUs.astro';
@@ -12,10 +13,11 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout title="Kowalski Finance | Kredyt hipoteczny bez chaosu">
-	<Header />
+	<Header slot="header" />
 	<main>
 		<Hero />
 		<SectionProblem />
+		<SectionPartners />
 		<SectionSolution />
 		<SectionProcess />
 		<SectionWhyUs />

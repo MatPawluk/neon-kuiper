@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+	title: string;
+	description: string;
+	image: ImageMetadata;
+	index: number;
+	class?: string;
+}
+
+const { title, description, image, index, class: className } = Astro.props;
+---
+
+<div class:list={['card', className]}>
+	<div class="card-inner">
+		<div class="box">
+			<div class="img-box">
+				<Image src={image} alt={title} class="w-full h-full object-cover" width={400} />
+			</div>
+			<!-- Inverted Radius Icon Container -->
+			<div class="icon bg-[#f9f9f9]">
+				<!-- Number Circle -->
+				<span
+					class="flex items-center justify-center w-full h-full bg-white rounded-full text-black text-2xl font-medium">
+					{index + 1}
+				</span>
+			</div>
+		</div>
+	</div>
+	<div class="content bg-[#f9f9f9]">
+		<h3>{title}</h3>
+		<p>{description}</p>
+	</div>
+</div>
+
+<style>
+	.card {
+		width: 100%;
+		max-width: 350px;
+	}
+
+	.card-inner {
+		position: relative;
+		height: 300px;
+		border-radius: 25px;
+		overflow: hidden;
+		/* Box shadow removed as requested */
+	}
+
+	.box {
+		width: 100%;
+		height: 100%;
+		position: relative;
+	}
+
+	.img-box {
+		position: absolute;
+		inset: 0;
+		transition: 0.5s ease-out;
+	}
+
+	.card:hover .img-box {
+		transform: scale(1.05);
+	}
+
+	.img-box :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* 
+       The Inverted Radius Icon Container 
+       Container matches the section background (#f9f9f9) to create the "corner" illusion.
+       NOTE: This assumes the Card is placed on a #f9f9f9 background. 
+       If used elsewhere, this might need a prop for bg color.
+    */
+	.icon {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		width: 80px;
+		height: 80px;
+		border-top-left-radius: 50px;
+		padding: 12px;
+		z-index: 10;
+	}
+
+	/* Top Inverted Corner */
+	.icon::after {
+		position: absolute;
+		content: '';
+		top: -18px;
+		right: 0;
+		background: transparent;
+		width: 18px;
+		height: 18px;
+		border-bottom-right-radius: 30px;
+		box-shadow: 6px 6px 0 6px #f9f9f9; /* Matches container bg */
+	}
+
+	/* Left Inverted Corner */
+	.icon::before {
+		position: absolute;
+		content: '';
+		bottom: 0;
+		left: -18px;
+		background: transparent;
+		width: 18px;
+		height: 18px;
+		border-bottom-right-radius: 30px;
+		box-shadow: 6px 6px 0 6px #f9f9f9;
+	}
+
+	.content {
+		padding-top: 1.5rem;
+		padding-left: 0.5rem;
+	}
+
+	.content h3 {
+		font-size: 1.5rem;
+		font-weight: 500;
+		margin-bottom: 0.5rem;
+		color: black;
+		letter-spacing: -0.02em;
+	}
+
+	.content p {
+		font-size: 0.95rem;
+		color: #666;
+		line-height: 1.6;
+	}
+</style>

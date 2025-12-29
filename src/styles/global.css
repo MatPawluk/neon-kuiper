@@ -10,6 +10,10 @@
   --font-sans: 'Manrope', sans-serif;
 }
 
+section {
+  @apply bg-[var(--color-bg-primary)];
+}
+
 @layer base {
   body {
     @apply bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] antialiased font-sans selection:bg-[var(--color-accent)] selection:text-black;
